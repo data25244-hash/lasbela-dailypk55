@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lasbela Live Results ⚡</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4A148C" />
+  <style>
+    :root {
+      --purple-dark: #4A148C;
+      --purple-main: #6A1B9A;
+      --pink-main: #C2185B;
+      --bg-soft: #FAF5FF;
+      --card-tint: #F3E5F5;
+      --pink-tint: #FCE4EC;
+      --border-soft: #CE93D8;
+      --text-dark: #1E1028;
+      --text-muted: #5E4B6E;
+      --green-live: #1B5E20;
+      --green-bg: #E8F5E9;
+      --off-text: #AD1457;
+      --danger: #B71C1C;
+      --danger-bg: #FFEBEE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg-soft);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 640px;
+      background: #FFFFFF;
+      min-height: 100vh;
+      box-shadow: 0 8px 30px rgba(74, 20, 140, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--purple-dark), var(--pink-main));
+      color: #fff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.95rem;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #69F0AE;
+      box-shadow: 0 0 8px #69F0AE;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
+    }
+
+    /* Top Purple/Magenta Date & Author Banner */
+    .top-meta-banner {
+      margin: 10px 14px 4px;
+      background: linear-gradient(90deg, #5E177A, #AD1457);
+      color: #fff;
+      border-radius: 6px;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    /* Card Style Schedule & Greeting Block */
+    .schedule-sheet {
+      margin: 8px 14px;
+      background: #fff;
+      border: 2px solid #9C27B0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .sheet-author-bar {
+      padding: 8px 12px;
+      border-bottom: 1.5px solid #9C27B0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: #FDFBFF;
+    }
+
+    .sheet-body {
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .sheet-greeting {
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.5;
+      color: #0D1B2A;
+      margin-bottom: 8px;
+    }
+
+    .timing-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 8px 0 12px;
+    }
+
+    .timing-line {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #0D1B2A;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .side-emoji {
+      font-size: 0.92rem;
+    }
+
+    .tagline-box {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #0D1B2A;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .contact-highlight {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #CE93D8;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #0D1B2A;
+      line-height: 1.55;
+    }
+
+    .shield-row {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+    }
+
+    .category-text {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .sheet-footer-bar {
+      background: linear-gradient(90deg, #6A1B9A, #AD1457);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Images Section */
+    .media-section {
+      padding: 8px 14px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .banner-img,
+    .girl-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      border: 2px solid var(--border-soft);
+    }
+
+    /* Status & Countdown Bar */
+    .status-bar {
+      margin: 10px 14px;
+      background: var(--card-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-main {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--purple-dark);
+    }
+
+    .countdown-box {
+      background: #fff;
+      color: var(--pink-main);
+      border: 1px solid #F8BBD0;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* Slots List */
+    .slots-section {
+      padding: 6px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-heading {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-top: 4px;
+      padding-left: 4px;
+    }
+
+    .slot-card {
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slot-card.is-off {
+      background: var(--pink-tint);
+      border-color: #F48FB1;
+    }
+
+    .slot-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slot-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+    }
+
+    .slot-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .badge-off {
+      display: inline-block;
+      background: #FCE4EC;
+      color: var(--off-text);
+      border: 1px solid #F48FB1;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .badge-open {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-live);
+      border: 1px solid #A5D6A7;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .result-box {
+      min-width: 96px;
+      text-align: center;
+      background: var(--card-tint);
+      color: var(--purple-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .result-box.has-result {
+      background: linear-gradient(135deg, var(--purple-main), var(--pink-main));
+      color: #fff;
+      border: none;
+    }
+
+    /* Team & Admins Section */
+    .extra-contacts-box {
+      margin: 4px 14px 14px;
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .extra-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .contact-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .contact-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+    }
+
+    .contact-card.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .contact-name-lbl {
+      font-weight: 900;
+      color: var(--purple-dark);
+    }
+
+    .contact-num-lbl {
+      font-weight: 800;
+      color: var(--text-dark);
+      word-break: break-word;
+    }
+
+    .gen-num-tag {
+      display: inline-block;
+      margin-top: 2px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--pink-main);
+    }
+
+    .wa-inline-logo {
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+      display: inline-block;
+    }
+
+    /* WhatsApp Chat & Group Showcase + Buttons */
+    .wa-box {
+      margin: 4px 14px 14px;
+      background: var(--card-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--purple-dark);
+    }
+
+    .wa-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .wa-preview-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wa-preview-card.wa-group-green {
+      background: #E8F5E9;
+      border-color: #2E7D32;
+    }
+
+    .wa-preview-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .wa-group-green .wa-preview-title {
+      color: #1B5E20;
+    }
+
+    .wa-bubble {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border-radius: 8px;
+      padding: 6px 8px;
+      line-height: 1.35;
+    }
+
+    .wa-group-green .wa-bubble {
+      background: #C8E6C9;
+      color: #1B5E20;
+      font-weight: 600;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(90deg, var(--purple-dark), var(--pink-main));
+    }
+
+    .wa-btn.secondary {
+      background: #1B5E20;
+    }
+
+    /* Previous / Old Results Archive Section Below WhatsApp */
+    .history-section {
+      margin: 0 14px 18px;
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .history-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-slot-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .history-slot-date {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .history-val {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .history-val.filled {
+      background: var(--card-tint);
+      border-color: var(--purple-main);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: #F8F2FC;
+      border-top: 1px solid var(--border-soft);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .build-trigger {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--purple-dark);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Modal / Control Panel */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 6, 36, 0.72);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid var(--purple-main);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .close-btn {
+      background: var(--pink-tint);
+      color: var(--pink-main);
+      border: 1px solid #F48FB1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr auto auto auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+      background: var(--bg-soft);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .admin-row label {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .admin-row input {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .btn-small {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .btn-rand {
+      background: #EDE7F6;
+      color: var(--purple-dark);
+    }
+
+    .btn-save {
+      background: var(--pink-main);
+      color: #fff;
+    }
+
+    .btn-delete {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #EF9A9A;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .auth-msg {
+      color: var(--pink-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .modal-footer-bar {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 520px) {
+      .wa-preview-grid,
+      .history-grid,
+      .contact-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .admin-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .admin-row label {
+        grid-column: 1 / -1;
+      }
+      .slot-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .result-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+ <body>
+  <div class="app-container">
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+      <div class="brand-title">
+        <span class="user-badge" title="User">👤</span>
+        <span>Lasbela Live Results ⚡</span>
+      </div>
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span id="liveClock">--:--:--</span>
+      </div>
+    </header>
+
+    <!-- Top Live Day, Short Month, Date, Year & Author Bar -->
+    <div class="top-meta-banner">
+      <span id="topBannerDate">WED • NOV 25, 2026</span>
+      <span>BY FAYAZ QURESHI</span>
+    </div>
+
+    <!-- Main Schedule & Greeting Card -->
+    <section class="schedule-sheet">
+      <div class="sheet-author-bar">
+        <span>👤 <strong>Fayaz Qureshi</strong> & <strong>Faiyaz Abbasi</strong></span>
+        <span id="liveStampBar">WED • NOV 25, 2026 • --:--:--</span>
+      </div>
+
+      <div class="sheet-body">
+        <div class="sheet-greeting">
+          * _ASSLAM O ALIKUM_ *<br />
+          * _DAILY ONLINE GAME_ 😊*
+        </div>
+
+        <div class="timing-rows" id="sheetTimingRows"></div>
+
+        <div class="tagline-box">
+          *IK BAR AZMAKAR DHEKOO*<br />
+          *BRAND HOO ✌️*
+        </div>
+
+        <div class="contact-highlight">
+          Fayaz Qureshi / Faiyaz Abbasi<br />
+          CONTACT NUMBER<br />
+          *(👉^03461871543^👈)*
+          <div class="shield-row">🛡️ 🛡️ 🛡️ 🛡️ 🛡️ 🛡️ 🛡️</div>
+        </div>
+
+        <div class="category-text">
+          Categories: Ak Lasbela, Karachi satta
+        </div>
+      </div>
+
+      <div class="sheet-footer-bar">
+        <span>📁</span>
+        <span>AK LASBELA, KARACHI SATTA</span>
+      </div>
+    </section>
+
+    <!-- Images Section -->
+    <section class="media-section">
+      <img src="banner.jpg" alt="Top Banner" class="banner-img" />
+      <img src="girl.jpg" alt="Main Post Image" class="girl-img" />
+    </section>
+
+    <!-- Live Status & Countdown -->
+    <section class="status-bar">
+      <div class="status-main" id="activeSlotText">⏳ Live Schedule Loading...</div>
+      <div class="countdown-box" id="countdownText">🕒 Next: --:--</div>
+    </section>
+
+    <!-- 17 Slots Container -->
+    <main class="slots-section">
+      <div class="section-heading">🎯 Daily 17 Slots Schedule & Live Results</div>
+      <div id="slotsContainer"></div>
+    </main>
+
+    <!-- Admins & Team Section -->
+    <section class="extra-contacts-box">
+      <div class="extra-title">📞 Admins & Team</div>
+      <div class="contact-cards-grid">
+        <div class="contact-card">
+          <div class="contact-name-lbl">👤 Fayaz Qureshi</div>
+          <div class="contact-num-lbl">Admin</div>
+          <span class="gen-num-tag" id="genNumFarhan">Number: --</span>
+        </div>
+        <div class="contact-card">
+          <div class="contact-name-lbl">👤 Faiyaz Abbasi</div>
+          <div class="contact-num-lbl">Main Admin • 03461871543</div>
+          <span class="gen-num-tag" id="genNumFaiyaz">Number: --</span>
+        </div>
+        <div class="contact-card full-span">
+          <div class="contact-name-lbl">👤 Naveed Ansari</div>
+          <div class="contact-num-lbl">
+            WhatsApp Channel: https://whatsapp.com/channel/0029VbDjVrPB4hdP0tjO4x1E
+          </div>
+          <span class="gen-num-tag" id="genNumNaveed">Number: --</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp Title, Chat & Group Preview + Links -->
+    <section class="wa-box">
+      <div class="wa-header-row">
+        <span>
+          <svg class="wa-inline-logo" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.26.61.88 2.14.96 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+          </svg>
+          WhatsApp Updates & Community
+        </span>
+        <span>🟢 Live</span>
+      </div>
+
+      <div class="wa-preview-grid">
+        <div class="wa-preview-card">
+          <div class="wa-preview-title">
+            <svg class="wa-inline-logo" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.26.61.88 2.14.96 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+            </svg>
+            WhatsApp Channel
+          </div>
+          <div class="wa-bubble">👤 Direct updates & result alerts on WhatsApp ✅</div>
+        </div>
+        <div class="wa-preview-card wa-group-green">
+          <div class="wa-preview-title">
+            <span>🟢</span>
+            <svg class="wa-inline-logo" viewBox="0 0 24 24" fill="#1B5E20" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.26.61.88 2.14.96 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+            </svg>
+            WhatsApp Group
+          </div>
+          <div class="wa-bubble">🟢 Group chat updates & timing alerts 🔔</div>
+        </div>
+      </div>
+
+      <a class="wa-btn" href="https://whatsapp.com/channel/0029VbDjVrPB4hdP0tjO4x1E" target="_blank" rel="noopener">
+        <svg class="wa-inline-logo" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.26.61.88 2.14.96 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+        </svg>
+        <span>WhatsApp Channel Join Karein 📢</span>
+      </a>
+      <a class="wa-btn secondary" href="https://chat.whatsapp.com/KmvWNPqHqHLIJzVcFeE1oD?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+        <span>🟢</span>
+        <svg class="wa-inline-logo" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.26.61.88 2.14.96 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/>
+        </svg>
+        <span>WhatsApp Group & Chat Join Karein 💬</span>
+      </a>
+    </section>
+
+    <!-- Previous / Old Results Record Section Below WhatsApp -->
+    <section class="history-section">
+      <div class="history-top">
+        <div class="history-title">🗂️ Purane / Pichle Results Record (Yesterday & Archive)</div>
+        <div class="history-note">Aaye hue aur purane sabhi 17 slots ke numbers yahan mehfooz rehte hain</div>
+      </div>
+      <div class="history-grid" id="previousResultsContainer"></div>
+    </section>
+    <!-- Footer with Hidden Build Trigger (9 clicks/taps ONLY on Build text) -->
+    <footer>
+      <div>👤 Read-Only Live Result Display • By Fayaz Qureshi • Ak Lasbela, Karachi satta</div>
+      <div class="build-trigger" id="buildTrigger">App Build v1.0.4</div>
+    </footer>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🔐 Admin Access</div>
+        <button type="button" class="close-btn" id="closeAuthBtn">Close</button>
+      </div>
+      <input
+        type="password"
+        id="adminPassInput"
+        class="pass-input"
+        placeholder="Password likhein..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+      <button type="button" class="wa-btn" id="unlockAdminBtn" style="width:100%; border:none; cursor:pointer;">
+        🔓 Open Control Panel
+      </button>
+      <div class="auth-msg" id="authMsg"></div>
+    </div>
+  </div>
+
+  <!-- Admin Control Panel Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ Control Panel (17 Slots)</div>
+        <button type="button" class="close-btn" id="closeAdminTopBtn">Close</button>
+      </div>
+      <div id="adminSlotsList"></div>
+      <div class="modal-footer-bar">
+        <button type="button" class="close-btn" id="closeAdminBottomBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat for easy Acode use) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. FIREBASE CONFIG
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCcK6on4_2efoQBB0jDdEOTm1z20q2c4Rc",
+      authDomain: "pk-lasbela-live.firebaseapp.com",
+      databaseURL: "https://pk-lasbela-live-default-rtdb.firebaseio.com",
+      projectId: "pk-lasbela-live",
+      storageBucket: "pk-lasbela-live.firebasestorage.app",
+      messagingSenderId: "183697514760",
+      appId: "1:183697514760:web:ea11a8a6b05a2457a38cbd",
+      measurementId: "G-L80P034ZJD"
+    };
+
+    const TARGET_PASS = "Amna786burhan";
+    let expectedPassHash = null;
+
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    sha256Hex(TARGET_PASS).then((h) => {
+      expectedPassHash = h;
+    });
+
+    // =========================================================================
+    // 2. ALL 17 SLOTS SCHEDULE (Single Number Only + AK Close 15m after T20)
+    // =========================================================================
+    const SLOTS = [
+      { id: "slot_01", no: 1, name: "Slot 1 Khi", timeLabel: "12:00 PM", mins: 12 * 60 },
+      { id: "slot_02", no: 2, name: "Slot 1 Hyd", timeLabel: "12:06 PM", mins: 12 * 60 + 6 },
+      { id: "slot_03", no: 3, name: "Dusra Game IND", timeLabel: "01:00 PM", mins: 13 * 60 },
+      { id: "slot_04", no: 4, name: "Dusra Game PK 55", timeLabel: "02:00 PM", mins: 14 * 60 },
+      { id: "slot_05", no: 5, name: "Dusra Game PK 92", timeLabel: "02:07 PM", mins: 14 * 60 + 7 },
+      { id: "slot_06", no: 6, name: "Dusra Game PK 40", timeLabel: "02:10 PM", mins: 14 * 60 + 10 },
+      { id: "slot_07", no: 7, name: "Agla Slot GM", timeLabel: "03:10 PM", mins: 15 * 60 + 10 },
+      { id: "slot_08", no: 8, name: "Agla Slot PK 43", timeLabel: "05:00 PM", mins: 17 * 60 },
+      { id: "slot_09", no: 9, name: "Agla Slot LS1", timeLabel: "06:35 PM", mins: 18 * 60 + 35 },
+      { id: "slot_10", no: 10, name: "AK Open", timeLabel: "08:01 PM", mins: 20 * 60 + 1 },
+      { id: "slot_11", no: 11, name: "Agla Slot PK 44", timeLabel: "09:00 PM", mins: 21 * 60 },
+      { id: "slot_12", no: 12, name: "Agla Slot PSL1", timeLabel: "10:00 PM", mins: 22 * 60 },
+      { id: "slot_13", no: 13, name: "Agla Slot LS2", timeLabel: "11:30 PM", mins: 23 * 60 + 30 },
+      { id: "slot_14", no: 14, name: "T20", timeLabel: "01:00 AM", mins: 1 * 60 },
+      { id: "slot_15", no: 15, name: "AK Close", timeLabel: "01:15 AM", mins: 1 * 60 + 15 },
+      { id: "slot_16", no: 16, name: "Agla Slot LS3", timeLabel: "02:30 AM", mins: 2 * 60 + 30 },
+      { id: "slot_17", no: 17, name: "Agla Slot IPL", timeLabel: "03:00 AM", mins: 3 * 60 }
+    ];
+    function renderFeaturedTimings() {
+      const box = document.getElementById("sheetTimingRows");
+      if (!box) return;
+      box.innerHTML = "";
+      SLOTS.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "timing-line";
+        div.innerHTML = `<span class="side-emoji">🕒 💖</span><span>* ${item.name} — ${item.timeLabel} *</span><span class="side-emoji">💖 🕒</span>`;
+        box.appendChild(div);
+      });
+    }
+
+    function initGeneratedNumbers() {
+      const savedFarhan = localStorage.getItem("lasbela_gen_farhan");
+      const savedFaiyaz = localStorage.getItem("lasbela_gen_faiyaz");
+      const savedNaveed = localStorage.getItem("lasbela_gen_naveed");
+      const farNum = savedFarhan || String(Math.floor(10 + Math.random() * 90));
+      const faiNum = savedFaiyaz || String(Math.floor(10 + Math.random() * 90));
+      const navNum = savedNaveed || String(Math.floor(10 + Math.random() * 90));
+      localStorage.setItem("lasbela_gen_farhan", farNum);
+      localStorage.setItem("lasbela_gen_faiyaz", faiNum);
+      localStorage.setItem("lasbela_gen_naveed", navNum);
+      document.getElementById("genNumFarhan").textContent = `Number: ${farNum}`;
+      document.getElementById("genNumFaiyaz").textContent = `Number: ${faiNum}`;
+      document.getElementById("genNumNaveed").textContent = `Number: ${navNum}`;
+    }
+
+    let liveResults = {};
+    let previousResults = {};
+    let dbResultsRef = null;
+    let dbHistoryRef = null;
+    let firebaseReady = false;
+
+    function sanitizeSingleNumber(val) {
+      if (!val) return "";
+      const str = String(val).trim();
+      const match = str.match(/\d{1,2}/);
+      return match ? match[0].padStart(2, "0") : str;
+    }
+
+    function loadLocalCache() {
+      try {
+        const cur = localStorage.getItem("lasbela_local_results");
+        const prev = localStorage.getItem("lasbela_previous_results");
+        liveResults = cur ? JSON.parse(cur) : {};
+        previousResults = prev ? JSON.parse(prev) : {};
+        Object.keys(liveResults).forEach((k) => {
+          liveResults[k] = sanitizeSingleNumber(liveResults[k]);
+        });
+        Object.keys(previousResults).forEach((k) => {
+          if (previousResults[k] && previousResults[k].value) {
+            previousResults[k].value = sanitizeSingleNumber(previousResults[k].value);
+          }
+        });
+      } catch (e) {
+        liveResults = {};
+        previousResults = {};
+      }
+    }
+
+    function saveLocalCache() {
+      localStorage.setItem("lasbela_local_results", JSON.stringify(liveResults));
+      localStorage.setItem("lasbela_previous_results", JSON.stringify(previousResults));
+    }
+
+    loadLocalCache();
+
+    function formatNowStamp() {
+      const d = new Date();
+      return d.toLocaleDateString("en-GB") + " • " + d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
+    }
+
+    function generateRandomResult() {
+      return String(Math.floor(Math.random() * 100)).padStart(2, "0");
+    }
+
+    function getCurrentMinutesOfDay(now) {
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function hasSlotTimePassedToday(slotMins, currentMins) {
+      if (slotMins >= 720) {
+        return currentMins >= slotMins;
+      }
+      return currentMins < 720 && currentMins >= slotMins;
+    }
+
+    function autoPopulatePassedSlots() {
+      const now = new Date();
+      const currentMins = getCurrentMinutesOfDay(now);
+      let changed = false;
+
+      SLOTS.forEach((slot) => {
+        const passed = hasSlotTimePassedToday(slot.mins, currentMins);
+        const rawCur = sanitizeSingleNumber(liveResults[slot.id]);
+        if (liveResults[slot.id] !== undefined && liveResults[slot.id] !== rawCur) {
+          liveResults[slot.id] = rawCur;
+          if (firebaseReady && dbResultsRef && rawCur) {
+            dbResultsRef.child(slot.id).set(rawCur);
+          }
+          changed = true;
+        }
+
+        const hasCurrent = Boolean(rawCur && rawCur.trim() !== "");
+
+        if (passed && !hasCurrent) {
+          const generated = generateRandomResult();
+          liveResults[slot.id] = generated;
+          if (!previousResults[slot.id]) {
+            previousResults[slot.id] = {
+              value: generated,
+              date: formatNowStamp()
+            };
+            if (firebaseReady && dbHistoryRef) {
+              dbHistoryRef.child(slot.id).set(previousResults[slot.id]);
+            }
+          }
+          if (firebaseReady && dbResultsRef) {
+            dbResultsRef.child(slot.id).set(generated);
+          }
+          changed = true;
+        } else if (hasCurrent && !previousResults[slot.id]) {
+          previousResults[slot.id] = {
+            value: rawCur,
+            date: formatNowStamp()
+          };
+          if (firebaseReady && dbHistoryRef) {
+            dbHistoryRef.child(slot.id).set(previousResults[slot.id]);
+          }
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        saveLocalCache();
+      }
+    }
+
+    try {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      dbResultsRef = firebase.database().ref("results");
+      dbHistoryRef = firebase.database().ref("previous_results");
+      firebaseReady = true;
+
+      dbResultsRef.on("value", (snapshot) => {
+        const rawMap = snapshot.val() || {};
+        liveResults = {};
+        Object.keys(rawMap).forEach((k) => {
+          liveResults[k] = sanitizeSingleNumber(rawMap[k]);
+        });
+        autoPopulatePassedSlots();
+        saveLocalCache();
+        renderSlots();
+        renderPreviousResults();
+        syncAdminInputs();
+      });
+
+      dbHistoryRef.on("value", (snapshot) => {
+        const rawHist = snapshot.val() || {};
+        previousResults = {};
+        Object.keys(rawHist).forEach((k) => {
+          if (rawHist[k]) {
+            previousResults[k] = {
+              value: sanitizeSingleNumber(rawHist[k].value),
+              date: rawHist[k].date || ""
+            };
+          }
+        });
+        saveLocalCache();
+        renderPreviousResults();
+      });
+    } catch (err) {
+      console.error("Firebase init error:", err);
+    }
+
+    function isSlotOff(slotMins, currentMins) {
+      let diff = slotMins - currentMins;
+      if (diff < -720) diff += 1440;
+      if (diff > 720) diff -= 1440;
+      return diff > 0 && diff <= 15;
+    }
+
+    function renderPreviousResults() {
+      const box = document.getElementById("previousResultsContainer");
+      if (!box) return;
+      box.innerHTML = "";
+
+      SLOTS.forEach((slot) => {
+        const entry = previousResults[slot.id] || (liveResults[slot.id] ? { value: liveResults[slot.id], date: "Live / Aaj" } : null);
+        const val = entry && entry.value ? sanitizeSingleNumber(entry.value) : "";
+        const hasEntry = Boolean(val);
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.innerHTML = `
+          <div>
+            <div class="history-slot-name">#${slot.no} ${slot.name} (${slot.timeLabel})</div>
+            <div class="history-slot-date">${hasEntry && entry.date ? entry.date : "Purana Record"}</div>
+          </div>
+          <div class="history-val ${hasEntry ? "filled" : ""}">${hasEntry ? val : "--"}</div>
+        `;
+        box.appendChild(item);
+      });
+    }
+
+    function renderSlots() {
+      const now = new Date();
+      const currentMins = getCurrentMinutesOfDay(now);
+      const container = document.getElementById("slotsContainer");
+      container.innerHTML = "";
+
+      let nextSlotInfo = null;
+      let minWait = Infinity;
+
+      SLOTS.forEach((slot) => {
+        const off = isSlotOff(slot.mins, currentMins);
+        const rawVal = sanitizeSingleNumber(liveResults[slot.id]);
+        const hasVal = Boolean(rawVal);
+
+        let wait = slot.mins - currentMins;
+        if (wait <= 0) wait += 1440;
+        if (wait < minWait) {
+          minWait = wait;
+          nextSlotInfo = { slot, wait };
+        }
+
+        const card = document.createElement("div");
+        card.className = `slot-card ${off ? "is-off" : ""}`;
+        card.innerHTML = `
+          <div class="slot-info">
+            <div class="slot-name">
+              #${slot.no} ${slot.name}
+              ${off ? '<span class="badge-off">🔒 OFF / LOCKED</span>' : '<span class="badge-open">✅ OPEN</span>'}
+            </div>
+            <div class="slot-meta">🕒 Time: ${slot.timeLabel} • Cutoff: 15 min pehle</div>
+          </div>
+          <div class="result-box ${hasVal ? "has-result" : ""}">${hasVal ? rawVal : "--"}</div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (nextSlotInfo) {
+        document.getElementById("activeSlotText").textContent =
+          `🎯 Agla Slot: #${nextSlotInfo.slot.no} ${nextSlotInfo.slot.name} (${nextSlotInfo.slot.timeLabel})`;
+        document.getElementById("countdownText").textContent =
+          `⏳ Baaqi: ${nextSlotInfo.wait} min`;
+      }
+    }
+
+    function updateClockAndSchedule() {
+      const now = new Date();
+      const timeStr12 = now.toLocaleTimeString("en-US", { hour12: true });
+      const timeStr24 = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+      const dayShortNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      const monthShortNames = [
+        "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+        "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"
+      ];
+
+      const dayShort = dayShortNames[now.getDay()];
+      const monthShort = monthShortNames[now.getMonth()];
+      const dayNum = now.getDate();
+      const yearNum = now.getFullYear();
+
+      const liveShortDate = `${dayShort} • ${monthShort} ${dayNum}, ${yearNum}`;
+
+      document.getElementById("liveClock").textContent = timeStr12;
+      document.getElementById("topBannerDate").textContent = `${liveShortDate} • ${timeStr24}`;
+      document.getElementById("liveStampBar").textContent = `${liveShortDate} • ${timeStr24}`;
+      autoPopulatePassedSlots();
+      renderSlots();
+      renderPreviousResults();
+    }
+
+    renderFeaturedTimings();
+    initGeneratedNumbers();
+    autoPopulatePassedSlots();
+    setInterval(updateClockAndSchedule, 1000);
+    updateClockAndSchedule();
+
+    // =========================================================================
+    // 3. 9-CLICK/TAP BUILD TRIGGER (ONLY on #buildTrigger) & SHA-256 PASSWORD
+    // =========================================================================
+    let tapCount = 0;
+    let tapTimer = null;
+    const buildEl = document.getElementById("buildTrigger");
+
+    buildEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 3500);
+
+      if (tapCount >= 9) {
+        tapCount = 0;
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("authMsg").textContent = "";
+        document.getElementById("authModal").classList.add("show");
+      }
+    });
+
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    async function tryUnlockAdmin() {
+      const entered = document.getElementById("adminPassInput").value;
+      const hash = await sha256Hex(entered);
+      if (!expectedPassHash) {
+        expectedPassHash = await sha256Hex(TARGET_PASS);
+      }
+      if (hash === expectedPassHash) {
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("authModal").classList.remove("show");
+        renderAdminInputs();
+        document.getElementById("adminModal").classList.add("show");
+      } else {
+        document.getElementById("authMsg").textContent = "Galat password.";
+      }
+    }
+
+    document.getElementById("unlockAdminBtn").addEventListener("click", tryUnlockAdmin);
+    document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        tryUnlockAdmin();
+      }
+    });
+
+    function closeAuthModal() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("authModal").classList.remove("show");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("show");
+    }
+
+    document.getElementById("closeAuthBtn").addEventListener("click", closeAuthModal);
+    document.getElementById("closeAdminTopBtn").addEventListener("click", closeAdminModal);
+    document.getElementById("closeAdminBottomBtn").addEventListener("click", closeAdminModal);
+
+    // =========================================================================
+    // 4. CONTROL PANEL (SAVE, DELETE, RANDOM, CLOSE + PREVIOUS ARCHIVE)
+    // =========================================================================
+    function saveSlotResult(slotId, value) {
+      const cleanVal = sanitizeSingleNumber(value);
+      if (!cleanVal) {
+        deleteSlotResult(slotId);
+        return;
+      }
+
+      const oldVal = liveResults[slotId];
+      if (oldVal && String(oldVal).trim() !== "" && String(oldVal).trim() !== cleanVal) {
+        previousResults[slotId] = {
+          value: String(oldVal).trim(),
+          date: formatNowStamp()
+        };
+        if (firebaseReady && dbHistoryRef) {
+          dbHistoryRef.child(slotId).set(previousResults[slotId]);
+        }
+      }
+
+      liveResults[slotId] = cleanVal;
+      saveLocalCache();
+
+      if (firebaseReady && dbResultsRef) {
+        dbResultsRef.child(slotId).set(cleanVal);
+      }
+      renderSlots();
+      renderPreviousResults();
+    }
+
+    function deleteSlotResult(slotId) {
+      delete liveResults[slotId];
+      saveLocalCache();
+
+      if (firebaseReady && dbResultsRef) {
+        dbResultsRef.child(slotId).remove();
+      }
+      renderSlots();
+    }
+
+    function syncAdminInputs() {
+      SLOTS.forEach((slot) => {
+        const inp = document.getElementById(`input_${slot.id}`);
+        if (inp) {
+          inp.value = liveResults[slot.id] || "";
+        }
+      });
+    }
+
+    function renderAdminInputs() {
+      const listEl = document.getElementById("adminSlotsList");
+      listEl.innerHTML = "";
+
+      SLOTS.forEach((slot) => {
+        const row = document.createElement("div");
+        row.className = "admin-row";
+
+        const label = document.createElement("label");
+        label.textContent = `#${slot.no} ${slot.name} (${slot.timeLabel})`;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.id = `input_${slot.id}`;
+        input.value = liveResults[slot.id] || "";
+        input.placeholder = "00";
+
+        const randBtn = document.createElement("button");
+        randBtn.type = "button";
+        randBtn.className = "btn-small btn-rand";
+        randBtn.textContent = "Random";
+        randBtn.onclick = () => {
+          input.value = generateRandomResult();
+        };
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "btn-small btn-save";
+        saveBtn.textContent = "Save";
+        saveBtn.onclick = () => {
+          saveSlotResult(slot.id, input.value);
+          saveBtn.textContent = "Saved";
+          setTimeout(() => { saveBtn.textContent = "Save"; }, 1000);
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-small btn-delete";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = () => {
+          input.value = "";
+          deleteSlotResult(slot.id);
+          delBtn.textContent = "Deleted";
+          setTimeout(() => { delBtn.textContent = "Delete"; }, 1000);
+        };
+
+        row.appendChild(label);
+        row.appendChild(input);
+        row.appendChild(randBtn);
+        row.appendChild(saveBtn);
+        row.appendChild(delBtn);
+        listEl.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>

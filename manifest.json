@@ -1,0 +1,21 @@
+{
+  "name": "Lasbela Live Results",
+  "short_name": "Lasbela Live",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF5FF",
+  "theme_color": "#4A148C",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "girl.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "girl.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
